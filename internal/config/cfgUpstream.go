@@ -32,6 +32,8 @@ const (
 	VMESS_PROTO  ProtocolEnumType = "VMESS"
 	VLESS_PROTO  ProtocolEnumType = "VLESS"
 	TROJAN_PROTO ProtocolEnumType = "TROJAN"
+	// VLESS with flow xtls-rprx-vision (xray upstreams only)
+	VLESS_VISION_PROTO ProtocolEnumType = "VLESS_VISION"
 )
 
 // ...
@@ -72,7 +74,7 @@ func (f *InboundConfigType) UnmarshalText(text []byte) error {
 	proto_s := x_[len(x_)-1]
 	var proto ProtocolEnumType
 	switch ss := ProtocolEnumType(proto_s); ss {
-	case VMESS_PROTO, VLESS_PROTO, TROJAN_PROTO:
+	case VMESS_PROTO, VLESS_PROTO, VLESS_VISION_PROTO, TROJAN_PROTO:
 		proto = ss
 	default:
 		return errors.New("protocol not understood")

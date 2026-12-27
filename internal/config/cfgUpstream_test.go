@@ -109,6 +109,15 @@ func TestInboundConfigType_UnmarshalText(t *testing.T) {
 		},
 		{
 			name:     "valid_tag_proto",
+			input:    []byte("mytag:VLESS_VISION"),
+			expected: nil,
+			output: &InboundConfigType{
+				Tag:   "mytag",
+				Proto: VLESS_VISION_PROTO,
+			},
+		},
+		{
+			name:     "valid_tag_proto",
 			input:    []byte("mytag:TROJAN"),
 			expected: nil,
 			output: &InboundConfigType{

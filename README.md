@@ -19,7 +19,7 @@ Fly2User is configured using environment variables. Below are the configuration 
 | `SUPERVISOR__USER_DB`    | Path to store the user database (e.g., `path/user.sqlite`).                                | None          | Yes       |
 | `SUPERVISOR__INTERVAL`   | Interval in seconds to check for upstream server restarts.                                 | `60`          | No        |
 | `UPSTREAM__ADDRESS`      | Comma-separated list of upstream V2Ray API listen addresses in the format: `grpc://SERVERTYPE@ADDRESS:PORT`, where `SERVERTYPE` is one of `v2ray` or `v2fly`. | None          | Yes       |
-| `UPSTREAM__INBOUNDS`     | Comma-separated list of inbound configurations in the format `TAG:TYPE`, where `TYPE` is one of `VMESS`, `VLESS`, or `TROJAN`. | None          | Yes       |
+| `UPSTREAM__INBOUNDS`     | Comma-separated list of inbound configurations in the format `TAG:TYPE`, where `TYPE` is one of `VMESS`, `VLESS`, `VLESS_VISION` (VLESS with flow `xtls-rprx-vision`, xray only), or `TROJAN`. | None          | Yes       |
 | `LOG_LEVEL`              | Log level for the Fly2User server.                                                         | `WARNING`     | No        |
 
 ### Example Configuration

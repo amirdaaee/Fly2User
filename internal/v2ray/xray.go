@@ -44,6 +44,8 @@ func (v *XrayServer) getAccount(inbound *config.InboundConfigType, user *UserTyp
 		acc = &vmessXray.Account{Id: user.Secret}
 	case config.VLESS_PROTO:
 		acc = &vlessXray.Account{Id: user.Secret}
+	case config.VLESS_VISION_PROTO:
+		acc = &vlessXray.Account{Id: user.Secret, Flow: vlessXray.XRV}
 	case config.TROJAN_PROTO:
 		acc = &trojanXray.Account{Password: user.Secret}
 	default:
